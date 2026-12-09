@@ -1,8 +1,8 @@
 # CMP 131 — Turtle Graphics Project 3
-# Team name:
-# Group members:
-# Date:
-# House name and theme:
+# Team name: CLUB
+# Group members: Ayden Suarez
+# Date:12/8
+# House name and theme: THE CLUB HOUSE
 #
 # FILL IN THE BLANKS
 # Replace EVERY ____ with a value, variable, or function name.
@@ -11,58 +11,88 @@
 # This starter is intentionally incomplete. Fill the blanks before running.
 # Keep the indentation. Read the assignment for sizes, angles, and positions.
 
+
+
+# CMP 131 — Turtle Graphics Project 3
+# Team name: Ruby's House Crew
+# Group members: Add your names
+# Date: December 8, 2026
+# House name and theme: Ruby's Cozy Cottage - Red Theme
+
 import turtle
 
 
-# Draw a filled square using the supplied size and color.
+# Draw a filled square for the house walls.
 def draw_house(size, color):
-    turtle.color(____)              # Which parameter holds the color?
+    turtle.color(red)
     turtle.begin_fill()
 
-    for side in range(____):       # How many sides does a square have?
-        turtle.forward(____)       # Which parameter holds the side length?
-        turtle.left(____)          # How far should a square turn?
+    for side in range(4):
+        turtle.forward(size)
+        turtle.left(90)
 
     turtle.end_fill()
+    turtle.penup()
+    turtle.backward(size)
+    turtle.right(90)
+    turtle.forward(size)
+    turtle.left(90)
+    turtle.pendown()
 
 
-# Draw a filled triangle using the supplied size and color.
+# Draw a filled triangle for the roof.
 def draw_roof(size, color):
-    turtle.color(____)
+    turtle.color(black)
     turtle.begin_fill()
 
-    for side in range(____):       # How many sides does a triangle have?
-        turtle.forward(____)
-        turtle.left(____)          # Use the outside turning angle.
+    for side in range(3):
+        turtle.forward(size)
+        turtle.left(120)
 
     turtle.end_fill()
+    turtle.penup()
+    turtle.backward(size)
+    turtle.right(120)
+    turtle.forward(size)
+    turtle.left(120)
+    turtle.pendown()
 
 
-# STAGE 1 — Choose your team's colors.
-wall_color = ____
-roof_color = ____
-turtle.bgcolor(____)
+# STAGE 1 — Choose the team's colors.
+wall_color = "red"
+roof_color = "darkred"
+turtle.bgcolor("lightblue")
 turtle.speed(3)
 
-# STAGE 2 — Move to the bottom-left corner and draw the walls.
+# STAGE 2 — Draw the house walls.
 turtle.penup()
-turtle.goto(____, ____)             # House starting position from the assignment.
+turtle.goto(-100, -100)
 turtle.setheading(0)
 turtle.pendown()
-draw_house(____, ____)              # Side length, then the wall color variable.
+draw_house(150, wall_color)
 
-# STAGE 3 — Move to the top-left corner and draw the roof.
+# STAGE 3 — Draw the roof.
 turtle.penup()
-turtle.goto(____, ____)             # Roof starting position from the assignment.
+turtle.goto(-100, 50)
 turtle.setheading(0)
 turtle.pendown()
-draw_roof(____, ____)               # Matching side length, then roof color variable.
+draw_roof(150, roof_color)
 
-# STAGE 4 — Add one creative detail here.
-# Choose a house name, sun, or door. Lift the pen before repositioning.
-# Write your own commands below; do not add another function.
+# STAGE 4 — Add a yellow sun.
+turtle.penup()
+turtle.goto(150, 130)
+turtle.pendown()
+turtle.color("yellow")
+turtle.begin_fill()
+turtle.circle(30)
+turtle.end_fill()
 
+# Write the house name.
+turtle.penup()
+turtle.goto(-90, -130)
+turtle.color("black")
+turtle.write("Ruby's Cozy Cottage", font=("Arial", 14, "bold"))
 
-# Keep these final commands at the end.
+# Finish the drawing.
 turtle.hideturtle()
 turtle.done()
